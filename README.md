@@ -23,11 +23,7 @@ There is no `index.html` and no mount file. `@solidjs/vite-plugin`'s turnkey mod
 
 `.winc/config.json` is picked up by the Winc editor: it enables format on save and selects `tsrs` as the language server for `typescript` and `tsx`. Project settings may only set `format`, `files`, `plugins.active`, `lsp.servers`, `lsp.select` and `window.color`.
 
-The `winc-plugin` folder is a declarative Winc plugin that registers `tsrs` for TypeScript/TSX and `oxlint` for JavaScript, resolving both from `node_modules/.bin` per project. Install it once from Winc's Plugins page (Add Plugin → Load Development Plugin); validate it with:
-
-```bash
-/Applications/winc.app/Contents/MacOS/winc plugin check winc-plugin
-```
+The language servers come from [winc-solid](https://github.com/kvoon3/winc-solid), a declarative Winc plugin that registers `tsrs` for TypeScript/TSX and `oxlint` for JavaScript, resolving both from `node_modules/.bin` per project. In Winc: Settings → Plugins → Add Plugin → Install Git Plugin, and use `https://github.com/kvoon3/winc-solid`.
 
 ## Usage
 
