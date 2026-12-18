@@ -21,7 +21,7 @@ There is no `index.html` and no mount file. `@solidjs/vite-plugin`'s turnkey mod
 
 ### Winc
 
-`.winc/config.json` is picked up by the Winc editor and enables format on save for this project. Project settings may only set `format`, `files`, `plugins.active`, `lsp.servers`, `lsp.select` and `window.color`; language server commands live in the user config (`~/Library/Application Support/winc/config.json`):
+`.winc/config.json` is picked up by the Winc editor: it enables format on save and selects `tsrs` as the language server for `typescript` and `tsx`. Project settings may only set `format`, `files`, `plugins.active`, `lsp.servers`, `lsp.select` and `window.color`; language server commands live in the user config (`~/Library/Application Support/winc/config.json`):
 
 ```json
 "lsp": {

@@ -1,5 +1,11 @@
 {
   "format": {
     "onSave": true
+  },
+  "lsp": {
+    "select": {
+      "typescript": "tsrs",
+      "tsx": "tsrs"
+    }
   }
 }
