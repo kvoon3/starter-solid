@@ -21,18 +21,24 @@ There is no `index.html` and no mount file. `@solidjs/vite-plugin`'s turnkey mod
 
 ### Winc
 
-`.winc/config.json` is picked up by the Winc editor: it enables format on save and selects `tsrs` as the language server for `typescript` and `tsx`. Project settings may only set `format`, `files`, `plugins.active`, `lsp.servers`, `lsp.select` and `window.color`; language server commands live in the user config (`~/Library/Application Support/winc/config.json`):
+`.winc/config.json` is picked up by the Winc editor: it enables format on save and selects `tsrs` as the language server for `typescript` and `tsx`. Project settings may only set `format`, `files`, `plugins.active`, `lsp.servers`, `lsp.select` and `window.color`; language server commands live in the user config (`~/Library/Application Support/winc/config.json`).
 
-```json
-"lsp": {
-  "enabled": true,
-  "commands": {
-    "javascript": "oxlint --lsp",
-    "typescript": "tsrs --lsp --stdio",
-    "tsx": "tsrs --lsp --stdio"
-  }
-}
+There are two ways to set those user-level commands:
+
+**1. Script (works today, no UI steps)**
+
+```bash
+pnpm winc:setup            # merge the settings into the user config
+pnpm winc:setup --dry-run  # only print what would change
 ```
+
+`scripts/winc-setup.mjs` is idempotent, keeps existing settings, writes `config.json.bak` before changing anything, and respects `WINC_CONFIG` if your config lives elsewhere.
+
+**2. Winc plugin (repo-carried, declarative)**
+
+The `winc-plugin` folder is a declarative Winc plugin that registers `tsrs` for TypeScript/TSX and `oxlint` for JavaScript. Install it once from Winc's Plugins page (Install Development Plugin); Winc then resolves `tsrs`/`oxlint` from `node_modules/.bin` per project.
+
+Which one? The plugin is the nicer long-term answer for a template: the configuration travels with the repo and never touches the user's global config. The script is the pragmatic fallback: no UI interaction, and it can set the `lsp.commands` that project settings are not allowed to set.
 
 ## Usage
 

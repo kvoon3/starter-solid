@@ -9,6 +9,7 @@
     "build": "vite build",
     "serve": "vite preview",
     "typecheck": "tsrs --noEmit --fast",
+    "winc:setup": "node scripts/winc-setup.mjs",
     "lint": "oxlint src",
     "format": "oxfmt .",
     "format:check": "oxfmt --check ."
